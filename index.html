@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter For You</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --pastel-pink: #FCE4EC;
+      --rose-gold: #B76E79;
+      --white: #FFFFFF;
+      --envelope-back: #c77b88;
+      --envelope-front: #B76E79;
+      --envelope-flap: #c9808d;
+    }
+
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--pastel-pink) 0%, #fadce5 100%);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--rose-gold);
+    }
+
+    /* Animated Grid Background */
+    .grid-bg {
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      right: -40px;
+      bottom: -40px;
+      background-size: 50px 50px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+      animation: moveGrid 4s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes moveGrid {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      100% {
+        transform: translate(50px, 50px);
+      }
+    }
+
+    /* Twinkle Background */
+    #twinkle-container,
+    #secret-stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--white);
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle linear infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      50% {
+        opacity: 0.9;
+        transform: scale(1.3);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+    }
+
+    /* Envelope Wrapper & Float Animation */
+    .envelope-wrapper {
+      position: relative;
+      z-index: 10;
+      perspective: 1000px;
+      /* Adds 3D depth to the flap opening */
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(1.5deg);
+      }
+    }
+
+    /* Envelope Construction */
+    .envelope {
+      position: relative;
+      width: min(90vw, 340px);
+      height: min(60vw, 230px);
+      border-radius: 15px;
+      box-shadow: 0 25px 50px rgba(183, 110, 121, 0.4), 0 0 0 8px rgba(255, 255, 255, 0.2);
+      transition: transform 0.4s ease;
+    }
+
+    .back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope-back);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+      border-radius: 15px;
+      z-index: 1;
+      box-shadow: inset 0 10px 40px rgba(0, 0, 0, 0.15);
+      /* Makes the inside look deep */
+    }
+
+    .front {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope-front);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+      clip-path: polygon(0 25%, 50% 55%, 100% 25%, 100% 100%, 0 100%);
+      border-radius: 0 0 15px 15px;
+      z-index: 4;
+      filter: drop-shadow(0px -4px 5px rgba(0, 0, 0, 0.15));
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 65%;
+      background: var(--envelope-flap);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 15px 15px 0 0;
+      z-index: 5;
+      transform-origin: top;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.2));
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .seal-wrap {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    .seal-heart {
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3));
+      animation: pulse 1.5s infinite;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3));
+      }
+
+      50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+      }
+
+      100% {
+        transform: scale(1);
+        filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3));
+      }
+    }
+
+    /* The Letter */
+    .letter {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      background-color: #fffafb;
+      /* Slightly warm paper color */
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+      border-radius: 10px;
+      padding: 30px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      border: 2px dashed rgba(183, 110, 121, 0.4);
+      transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .letter h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      margin: 0 0 10px 0;
+      color: var(--rose-gold);
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+    }
+
+    .letter p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin: 0;
+      font-weight: 600;
+      color: #5a4b4e;
+    }
+
+    .secret-trigger {
+      position: absolute;
+      bottom: 12px;
+      right: 15px;
+      color: #FFD700;
+      /* Shiny Yellow */
+      cursor: pointer;
+      opacity: 0.8;
+      user-select: none;
+      transition: all 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: starPulse 2.5s infinite ease-in-out;
+    }
+
+    @keyframes starPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+        color: #FFD700;
+        filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.5));
+      }
+
+      50% {
+        transform: scale(1.3) rotate(15deg);
+        opacity: 1;
+        color: #FFF176;
+        filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.9));
+      }
+    }
+
+    .secret-trigger:hover {
+      color: #FFB300;
+      transform: scale(1.5) rotate(45deg);
+    }
+
+    /* Confetti Container */
+    #confetti-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .confetti-heart {
+      position: absolute;
+      top: -10vh;
+      user-select: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0px);
+      }
+
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(30px);
+      }
+
+      100% {
+        transform: translateY(115vh) rotate(360deg) translateX(-30px);
+      }
+    }
+
+    /* Secret Nighttime Scene */
+    #secret-scene {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #070B19 0%, #1A223A 100%);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 2s ease-in-out;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    #secret-scene.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Shooting Star */
+    .shooting-star {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
+      transform: rotate(-45deg);
+      animation: shoot 1s linear forwards;
+      opacity: 0;
+      z-index: 1;
+    }
+
+    @keyframes shoot {
+      0% {
+        transform: translateX(0) translateY(0) rotate(-45deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateX(-300px) translateY(300px) rotate(-45deg);
+        opacity: 0;
+      }
+    }
+
+    .secret-content {
+      position: relative;
+      z-index: 101;
+      max-width: 650px;
+      text-align: center;
+      color: #E2E8F0;
+
+      /* Glassmorphism Effect */
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 40px 30px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+      transform: translateY(20px);
+      transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    #secret-scene.show .secret-content {
+      transform: translateY(0);
+    }
+
+    .secret-content p {
+      font-size: 1.25rem;
+      line-height: 1.9;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .secret-content p strong {
+      font-size: 1.6rem;
+      font-family: 'Dancing Script', cursive;
+      color: #f472b6;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* Moon */
+    .moon {
+      position: absolute;
+      top: 12%;
+      right: 15%;
+      width: 100px;
+      height: 100px;
+      background: #FDFCE4;
+      border-radius: 50%;
+      box-shadow: 0 0 50px rgba(253, 252, 228, 0.5), inset -15px -15px 25px rgba(0, 0, 0, 0.15);
+      z-index: 100;
+    }
+
+    .options-container {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .option-btn {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #E2E8F0;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .response-message {
+      margin-top: 25px;
+      font-size: 1.8rem;
+      font-family: 'Dancing Script', cursive;
+      color: #f472b6;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      min-height: 40px;
+      font-weight: 700;
+    }
+
+    /* --- THEME OVERRIDES --- */
+
+    #secret-scene,
+    .secret-content,
+    .moon,
+    .response-message,
+    #secret-stars,
+    body {
+      transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Theme: Neo-Brutalism (Option A) */
+    #secret-scene.theme-brutalism {
+      background: #FFD166;
+      /* Bright Yellow */
+    }
+
+    #secret-scene.theme-brutalism .secret-content {
+      background: #FFFFFF;
+      color: #000000;
+      border: 6px solid #000000;
+      box-shadow: 16px 16px 0px #000000;
+      padding: 45px 30px;
+      border-radius: 0;
+      /* Sharp corners */
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transform: rotate(-1.5deg) scale(1.02);
+    }
+
+    #secret-scene.theme-brutalism p {
+      font-family: 'Space Grotesk', sans-serif;
+      text-shadow: none;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #000000;
+    }
+
+    #secret-scene.theme-brutalism p strong {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #EF476F;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+    }
+
+    #secret-scene.theme-brutalism .response-message {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #EF476F;
+      /* Bright Pink */
+      border: 4px solid #000000;
+      box-shadow: 8px 8px 0px #000000;
+      padding: 20px;
+      margin-top: 30px;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      text-shadow: none;
+      border-radius: 0;
+    }
+
+    #secret-scene.theme-brutalism .moon {
+      background: #06D6A0;
+      /* Green Square Sun */
+      border: 6px solid #000000;
+      box-shadow: 12px 12px 0px #000000;
+      border-radius: 0;
+      width: 120px;
+      height: 120px;
+      transform: rotate(10deg);
+    }
+
+    #secret-scene.theme-brutalism #secret-stars,
+    #secret-scene.theme-brutalism #shooting-stars {
+      opacity: 0;
+      /* Hide stars for brutalism */
+    }
+
+    /* Theme: Blue / Melancholy (Option B) */
+    #secret-scene.theme-blue {
+      background: radial-gradient(circle at 50% 30%, #1e293b 0%, #020617 100%);
+    }
+
+    #secret-scene.theme-blue .secret-content {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+      transform: translateY(10px);
+    }
+
+    #secret-scene.theme-blue .secret-content p {
+      font-family: 'Lora', serif;
+      color: #94a3b8;
+      text-shadow: 0 0 15px rgba(148, 163, 184, 0.2);
+      font-weight: 400;
+    }
+
+    #secret-scene.theme-blue .secret-content p strong {
+      font-family: 'Lora', serif;
+      color: #cbd5e1;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    #secret-scene.theme-blue .response-message {
+      font-family: 'Lora', serif;
+      color: #60a5fa;
+      font-style: italic;
+      font-weight: 400;
+      text-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
+    }
+
+    #secret-scene.theme-blue .moon {
+      background: #cbd5e1;
+      box-shadow: 0 0 50px rgba(148, 163, 184, 0.4), inset -20px -20px 30px rgba(2, 6, 23, 0.8);
+      filter: blur(1px);
+    }
+
+    #secret-scene.theme-blue .star {
+      background: #93c5fd !important;
+      box-shadow: 0 0 6px #93c5fd !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated Grid Background -->
+  <div class="grid-bg"></div>
+
+  <!-- Background Stars -->
+  <div id="twinkle-container"></div>
+
+  <!-- Main Envelope Interface -->
+  <div class="envelope-wrapper" id="envelope-wrapper">
+    <div class="envelope" id="envelope">
+      <div class="back"></div>
+
+      <div class="letter" id="letter">
+        <h2>Hello,</h2>
+        <p>Im Bored, So i just decided to make a TOTTALLY NORMAL WEBSITE, NO SECRET!! JUST DONT PRESS THE SHINY YELLOW
+          STAR NEXT TO THE MESSAGE!</p>
+        <!-- The secret trigger is now a shiny yellow star -->
+        <div class="secret-trigger" id="secret-trigger">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="front"></div>
+
+      <div class="flap" id="flap">
+        <div class="seal-wrap" id="seal-wrap">
+          <div class="seal-heart">
+            <svg viewBox="0 0 32 32" fill="#e11d48" width="45" height="45">
+              <path
+                d="M16 28.27l-2.3-2.09C8.4 21.4 5 18.3 5 14.5 5 11.42 7.42 9 10.5 9c1.74 0 3.41.81 4.5 2.09C16.09 9.81 17.76 9 19.5 9 22.58 9 25 11.42 25 14.5c0 3.8-3.4 6.9-8.7 11.68L16 28.27z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti layer -->
+  <div id="confetti-container"></div>
+
+  <!-- Hidden Secret Scene -->
+  <div id="secret-scene">
+    <div id="secret-stars"></div>
+    <div id="shooting-stars"></div>
+    <div class="moon"></div>
+    <div class="secret-content">
+      <p>The Truth is.. I Miss you, i miss you, sophia and faiz. i miss sitting next to you or even infront of you, i
+        miss racing you to school first. i miss the little things, and the big things as well.</p>
+      <p>The Moon is Really Beautiful, Isnt it?</p>
+      <p>I Really Love you, but i know we might never work due to distance. but i just want to ask:<br><br><strong>Do
+          You Love Me?</strong></p>
+
+      <div class="options-container" id="options-container">
+        <button class="option-btn" id="btn-yes">Option A: Yes.</button>
+        <button class="option-btn" id="btn-no">Option B: No.</button>
+      </div>
+      <div id="response-msg" class="response-message"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const envelope = document.getElementById('envelope');
+      const sealWrap = document.getElementById('seal-wrap');
+      const flap = document.getElementById('flap');
+      const letter = document.getElementById('letter');
+
+      const secretTrigger = document.getElementById('secret-trigger');
+      const secretScene = document.getElementById('secret-scene');
+
+      const bgStars = document.getElementById('twinkle-container');
+      const secretStars = document.getElementById('secret-stars');
+
+      // Generate twinkling stars
+      function generateStars(container, count, isNight = false) {
+        for (let i = 0; i < count; i++) {
+          let star = document.createElement('div');
+          star.classList.add('star');
+          star.style.left = Math.random() * 100 + 'vw';
+          star.style.top = Math.random() * 100 + 'vh';
+          star.style.animationDelay = Math.random() * 5 + 's';
+          star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+
+          if (isNight) {
+            star.style.width = (Math.random() * 2 + 1) + 'px';
+            star.style.height = star.style.width;
+            star.style.boxShadow = "0 0 5px #fff";
+          }
+
+          container.appendChild(star);
+        }
+      }
+
+      // Create stars for both scenes
+      generateStars(bgStars, 40);
+      generateStars(secretStars, 150, true);
+
+      // Shooting Star Logic
+      function createShootingStar() {
+        const container = document.getElementById('shooting-stars');
+        if (!container || !secretScene.classList.contains('show')) return;
+
+        let star = document.createElement('div');
+        star.classList.add('shooting-star');
+        star.style.top = (Math.random() * 40) + 'vh'; // Keep in upper half
+        star.style.left = (Math.random() * 80 + 20) + 'vw';
+
+        container.appendChild(star);
+        setTimeout(() => star.remove(), 1000);
+      }
+
+      // Fire a shooting star every 4 seconds if the night scene is active
+      setInterval(() => {
+        if (secretScene.classList.contains('show') && !secretScene.classList.contains('theme-brutalism')) {
+          createShootingStar();
+        }
+      }, 4000);
+
+      // Open Envelope Logic
+      let isOpen = false;
+      sealWrap.addEventListener('click', () => {
+        if (!isOpen) {
+          isOpen = true;
+          envelope.classList.add('open');
+          sealWrap.style.opacity = '0';
+          setTimeout(() => sealWrap.style.display = 'none', 300);
+
+          // Wait for flap to open, then slide letter up and drop flap behind letter
+          setTimeout(() => {
+            flap.style.zIndex = '2'; // Drops behind the letter
+            letter.style.transform = 'translateY(-70%) scale(1.02)';
+          }, 600);
+
+          // Wait for letter to finish sliding, then shoot confetti
+          setTimeout(() => {
+            throwConfetti();
+          }, 1400);
+        }
+      });
+
+      // Heart Confetti Logic
+      function throwConfetti() {
+        const container = document.getElementById('confetti-container');
+        const shapes = [
+          `<svg viewBox="0 0 32 32" fill="currentColor" style="width:100%;height:100%;"><path d="M16 28.27l-2.3-2.09C8.4 21.4 5 18.3 5 14.5 5 11.42 7.42 9 10.5 9c1.74 0 3.41.81 4.5 2.09C16.09 9.81 17.76 9 19.5 9 22.58 9 25 11.42 25 14.5c0 3.8-3.4 6.9-8.7 11.68L16 28.27z"/></svg>`,
+          `<svg viewBox="0 0 24 24" fill="currentColor" style="width:100%;height:100%;"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg>`
+        ];
+        const colors = ['#f472b6', '#fb7185', '#f43f5e', '#fda4af', '#fcd34d', '#ffffff'];
+
+        for (let i = 0; i < 60; i++) {
+          let heart = document.createElement('div');
+          heart.classList.add('confetti-heart');
+          heart.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+          heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+          // Randomize starting positions and animation properties
+          heart.style.left = (Math.random() * 100) + 'vw';
+          const size = (Math.random() * 15 + 12);
+          heart.style.width = size + 'px';
+          heart.style.height = size + 'px';
+          heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // slightly slower
+          heart.style.animationDelay = (Math.random() * 0.5) + 's';
+
+          container.appendChild(heart);
+
+          // Cleanup after falling
+          setTimeout(() => {
+            heart.remove();
+          }, 6500);
+        }
+      }
+
+      // Trigger Secret Scene
+      secretTrigger.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevents envelope from reacting
+        secretScene.classList.add('show');
+        // Trigger an immediate shooting star on entry
+        setTimeout(createShootingStar, 800);
+      });
+
+      // Option Buttons Logic
+      const btnYes = document.getElementById('btn-yes');
+      const btnNo = document.getElementById('btn-no');
+      const responseMsg = document.getElementById('response-msg');
+      const optionsContainer = document.getElementById('options-container');
+
+      btnYes.addEventListener('click', () => {
+        optionsContainer.style.display = 'none';
+        responseMsg.innerHTML = "YESYES, But Screenshot this so ik ur not lying";
+        responseMsg.style.opacity = '1';
+        secretScene.classList.add('theme-brutalism');
+      });
+
+      btnNo.addEventListener('click', () => {
+        optionsContainer.style.display = 'none';
+        responseMsg.innerHTML = "Oh. i completely understand, but just screenshot and send to me. i wont cry like a baby.";
+        responseMsg.style.opacity = '1';
+        secretScene.classList.add('theme-blue');
+      });
+    });
+  </script>
+</body>
+
+</html>
